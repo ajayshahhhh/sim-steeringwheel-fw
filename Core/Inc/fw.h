@@ -6,7 +6,7 @@
   *                   Firmware defines stored here
   ******************************************************************************
   */
-
+#include "peripherals/enc.h"
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin);
 
@@ -17,8 +17,6 @@ void fw_loop(void);
 
 /* DEFINES */
 
-#define MAX_ENC_BACKLOG 10 
-
 // rotenc1 defs
 #define ENC1_CW   (1 << 0)   // bit 0 → Button 1
 #define ENC1_CCW  (1 << 1)   // bit 1 → Button 2
@@ -26,6 +24,3 @@ void fw_loop(void);
 // rotenc2 defs
 #define ENC2_CW   (1 << 2)   // bit 2 → Button 3
 #define ENC2_CCW  (1 << 3)   // bit 3 → Button 4
-
-// usb packet delay
-#define USB_PACKET_DELAY 30
