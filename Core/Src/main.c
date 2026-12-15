@@ -22,7 +22,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "usbd_customhid.h"
+#include "fw.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -44,14 +44,6 @@
 UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
-extern USBD_HandleTypeDef hUsbDeviceFS;
-/* Rotational Encoder 1 PVs */
-volatile uint32_t enc1_cw_received = 0;
-volatile uint32_t enc1_ccw_received = 0;
-
-/* Rotational Encoder 2 PVs */
-volatile uint32_t enc2_cw_received = 0;
-volatile uint32_t enc2_ccw_received = 0;
 
 /* USER CODE END PV */
 
@@ -100,7 +92,8 @@ int main(void)
   MX_USART2_UART_Init();
   MX_USB_DEVICE_Init();
   /* USER CODE BEGIN 2 */
-  app
+
+  fw_init();
 
 
   
@@ -108,7 +101,7 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-
+    fw_loop();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
