@@ -80,8 +80,18 @@ void Error_Handler(void);
 #define TMS_GPIO_Port GPIOA
 #define TCK_Pin GPIO_PIN_14
 #define TCK_GPIO_Port GPIOA
+#define BTMTX_COL1_Pin GPIO_PIN_10
+#define BTMTX_COL1_GPIO_Port GPIOC
+#define BTMTX_COL2_Pin GPIO_PIN_11
+#define BTMTX_COL2_GPIO_Port GPIOC
+#define BTMTX_COL3_Pin GPIO_PIN_12
+#define BTMTX_COL3_GPIO_Port GPIOC
+#define BTMTX_COL4_Pin GPIO_PIN_2
+#define BTMTX_COL4_GPIO_Port GPIOD
 #define SWO_Pin GPIO_PIN_3
 #define SWO_GPIO_Port GPIOB
+#define BTMTX_ROW1_Pin GPIO_PIN_7
+#define BTMTX_ROW1_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
