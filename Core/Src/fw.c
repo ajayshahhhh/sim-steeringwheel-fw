@@ -74,10 +74,10 @@ void fw_init(void){
     enc2.subcount = 0;
 
   // button matrix init
-  btn_init(&btmtx[1][0], BTMTX_COL1_GPIO_Port, BTMTX_COL1_Pin, BTMTX_ROW1_GPIO_Port, BTMTX_ROW1_Pin, BTN1);
-  btn_init(&btmtx[1][1], BTMTX_COL2_GPIO_Port, BTMTX_COL2_Pin, BTMTX_ROW1_GPIO_Port, BTMTX_ROW1_Pin, BTN1);
-  btn_init(&btmtx[1][2], BTMTX_COL3_GPIO_Port, BTMTX_COL3_Pin, BTMTX_ROW1_GPIO_Port, BTMTX_ROW1_Pin, BTN1);
-  btn_init(&btmtx[1][3], BTMTX_COL4_GPIO_Port, BTMTX_COL4_Pin, BTMTX_ROW1_GPIO_Port, BTMTX_ROW1_Pin, BTN1);
+  btn_init(&btmtx[0][0], BTMTX_COL1_GPIO_Port, BTMTX_COL1_Pin, BTMTX_ROW1_GPIO_Port, BTMTX_ROW1_Pin, BTN1);
+  btn_init(&btmtx[0][1], BTMTX_COL2_GPIO_Port, BTMTX_COL2_Pin, BTMTX_ROW1_GPIO_Port, BTMTX_ROW1_Pin, BTN2);
+  btn_init(&btmtx[0][2], BTMTX_COL3_GPIO_Port, BTMTX_COL3_Pin, BTMTX_ROW1_GPIO_Port, BTMTX_ROW1_Pin, BTN3);
+  btn_init(&btmtx[0][3], BTMTX_COL4_GPIO_Port, BTMTX_COL4_Pin, BTMTX_ROW1_GPIO_Port, BTMTX_ROW1_Pin, BTN4);
 
   
 }
@@ -86,15 +86,16 @@ void fw_loop(){
   extern USBD_HandleTypeDef hUsbDeviceFS;
   uint8_t currRow = 0;
   while (1){ 
-    report = 0;
-    report |= enc_update(&enc1);
-    report |= enc_update(&enc2);
+    uint16_t tempReport = 0;
+    tempReport |= enc_update(&enc1);
+    tempReport |= enc_update(&enc2);
     for(size_t i = 0; i < BTMTX_NUM_COLS; i++){
-      report |= btn_update(&btmtx[currRow][i]);
+      tempReport |= btn_update(&btmtx[currRow][i]);
     }
+    report = tempReport;
     USBD_CUSTOM_HID_SendReport(&hUsbDeviceFS, (uint8_t*)&report, sizeof(report));
     
-    currRow = currRow + 1 % BTMTX_NUM_ROWS;
+    currRow = (currRow + 1) % BTMTX_NUM_ROWS;
   }
 }
 /*** End Main Code ***/
