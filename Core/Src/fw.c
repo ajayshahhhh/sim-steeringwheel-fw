@@ -19,7 +19,7 @@
 
 
 // usb report
-static uint8_t report = 0x00;
+static uint16_t report = 0x00;
 
 // peripherals
 static enc_t enc1, enc2;

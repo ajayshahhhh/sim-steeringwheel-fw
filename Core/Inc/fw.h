@@ -23,3 +23,10 @@ void fw_loop(void);
 // rotenc2 defs
 #define ENC2_CW   (1 << 2)   // bit 2 → Button 3
 #define ENC2_CCW  (1 << 3)   // bit 3 → Button 4
+
+// button defs
+#define BTN1      (1 << 4)   // bit 4 → Button 5
+#define BTN2      (1 << 5)   // bit 5 → Button 6
+#define BTN3      (1 << 6)   // bit 6 → Button 7
+#define BTN4      (1 << 7)   // bit 7 → Button 8
+
