@@ -9,8 +9,7 @@
 #define ENC_H
 
 #include <stdbool.h>
-
-#define RELEASE_DELAY_MS 30
+#include "config.h"
 
 /*** Start Private Typedefs ***/
 typedef enum{

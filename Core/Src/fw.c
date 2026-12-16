@@ -12,6 +12,7 @@
 #include "usbd_customhid.h"
 #include <stdbool.h>
 #include "peripherals/enc.h"
+#include "peripherals/matrix.h"
 #include "fw.h"
 
 
