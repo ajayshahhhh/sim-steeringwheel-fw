@@ -12,39 +12,27 @@
 #include "peripherals/matrix.h"
 
 uint16_t btn_update(matrix_btn_t* btn){
-  // if pressed, then hold press for RELEASE_DELAY_MS. if its still pressed, then reset timer
-  // two problems, delay in sending data over HAL, and debounce. delay in sending data is larger, so we cna use that i think
-  // and not worry abt debounce
   switch(btn->state){
     case(BTN_PRESSED):
-      if(HAL_GetTick() - btn->saved_ms < RELEASE_DELAY_MS){
+      if(btn->saved_ms - HAL_GetTick() < DEBOUNCE_MS){
         return btn->report_bitmask;
-      }
+      } 
       else{
         btn->state = BTN_IDLE;
-        return btn->report_bitmask;
+        btn->saved_ms = HAL_GetTick();
+        return 0;
       }
     case(BTN_IDLE):
-      HAL_GPIO_WritePin(btn->col_port, btn->col_pin, GPIO_PIN_SET);
-      if (HAL_GPIO_ReadPin(btn->row_port, btn->row_pin) == GPIO_PIN_SET){
-        btn->saved_ms = HAL_GetTick();
+      if(btn->saved_ms - HAL_GetTick() < DEBOUNCE_MS){
+        return 0;
+      } 
+      else{
         btn->state = BTN_PRESSED;
-        HAL_GPIO_WritePin(btn->col_port, btn->col_pin, GPIO_PIN_RESET);
-        return btn->report_bitmask;
+        btn->saved_ms = HAL_GetTick();
+        return btn->report_bitmask;;
       }
-      HAL_GPIO_WritePin(btn->col_port, btn->col_pin, GPIO_PIN_RESET);
-      return 0;
   }
 }
-
-
-/*
-
-
-
-
-
-*/
 
 void btn_init(matrix_btn_t* btn, GPIO_TypeDef* col_port, uint16_t col_pin, GPIO_TypeDef* row_port,
               uint16_t row_pin, uint16_t report_bitmask){
