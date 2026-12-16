@@ -25,6 +25,9 @@ void fw_loop(void);
 #define ENC2_CCW  (1 << 3)   // bit 3 → Button 4
 
 // button defs
+#define BTMTX_NUM_COLS 4
+#define BTMTX_NUM_ROWS 1
+
 #define BTN1      (1 << 4)   // bit 4 → Button 5
 #define BTN2      (1 << 5)   // bit 5 → Button 6
 #define BTN3      (1 << 6)   // bit 6 → Button 7

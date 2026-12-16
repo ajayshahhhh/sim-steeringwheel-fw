@@ -30,4 +30,6 @@ typedef struct{
 } matrix_btn_t;
 
 uint16_t btn_update(matrix_btn_t* btn);
+void btn_init(matrix_btn_t* btn, GPIO_TypeDef* col_port, uint16_t col_pin, GPIO_TypeDef* row_port,
+              uint16_t row_pin, uint16_t report_bitmask);
 #endif
