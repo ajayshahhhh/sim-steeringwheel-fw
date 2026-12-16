@@ -17,7 +17,7 @@ uint16_t btn_update(matrix_btn_t* btn){
   // and not worry abt debounce
   switch(btn->state){
     case(BTN_PRESSED):
-      if(btn->saved_ms - HAL_GetTick() < RELEASE_DELAY_MS){
+      if(HAL_GetTick() - btn->saved_ms < RELEASE_DELAY_MS){
         return btn->report_bitmask;
       }
       else{
