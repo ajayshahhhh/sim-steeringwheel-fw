@@ -89,7 +89,9 @@ void fw_loop(){
     uint16_t tempReport = 0; // make sure to update size as report grows!!
     tempReport |= enc_update(&enc1);
     tempReport |= enc_update(&enc2);
-    tempReport |= btn_update(&btmtx[currRow][0]);
+    for(size_t i = 0; i < BTMTX_NUM_COLS; i++){
+      tempReport |= btn_update(&btmtx[currRow][i]);
+    } 
     report = tempReport;
     USBD_CUSTOM_HID_SendReport(&hUsbDeviceFS, (uint8_t*)&report, sizeof(report));
     
