@@ -100,10 +100,11 @@ void fw_loop(){
     tempReport |= enc_update(&enc1);
     tempReport |= enc_update(&enc2);
     for(size_t i = 0; i < BTMTX_NUM_ROWS; i++){
-      for(size_t j = 0; i < BTMTX_NUM_COLS; i++){
+      for(size_t j = 0; j < BTMTX_NUM_COLS; j++){
         tempReport |= btn_update(&btmtx[i][j]);
       }
     }
+    report = tempReport;
     USBD_CUSTOM_HID_SendReport(&hUsbDeviceFS, (uint8_t*)&report, sizeof(report));
   }
 }
