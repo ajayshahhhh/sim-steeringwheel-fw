@@ -214,6 +214,12 @@ static void MX_GPIO_Init(void)
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(BTMTX_COL4_GPIO_Port, BTMTX_COL4_Pin, GPIO_PIN_RESET);
 
+  /*Configure GPIO pins : BTMTX_ROW2_Pin BTMTX_ROW3_Pin */
+  GPIO_InitStruct.Pin = BTMTX_ROW2_Pin|BTMTX_ROW3_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+
   /*Configure GPIO pin : LD2_Pin */
   GPIO_InitStruct.Pin = LD2_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;

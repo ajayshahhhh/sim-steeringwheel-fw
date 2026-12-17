@@ -58,6 +58,10 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define BTMTX_ROW2_Pin GPIO_PIN_2
+#define BTMTX_ROW2_GPIO_Port GPIOC
+#define BTMTX_ROW3_Pin GPIO_PIN_3
+#define BTMTX_ROW3_GPIO_Port GPIOC
 #define USART_TX_Pin GPIO_PIN_2
 #define USART_TX_GPIO_Port GPIOA
 #define USART_RX_Pin GPIO_PIN_3

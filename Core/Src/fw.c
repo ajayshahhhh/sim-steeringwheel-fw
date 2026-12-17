@@ -78,24 +78,33 @@ void fw_init(void){
   btn_init(&btmtx[0][1], BTMTX_COL2_GPIO_Port, BTMTX_COL2_Pin, BTMTX_ROW1_GPIO_Port, BTMTX_ROW1_Pin, BTN2);
   btn_init(&btmtx[0][2], BTMTX_COL3_GPIO_Port, BTMTX_COL3_Pin, BTMTX_ROW1_GPIO_Port, BTMTX_ROW1_Pin, BTN3);
   btn_init(&btmtx[0][3], BTMTX_COL4_GPIO_Port, BTMTX_COL4_Pin, BTMTX_ROW1_GPIO_Port, BTMTX_ROW1_Pin, BTN4);
+  
+  btn_init(&btmtx[1][0], BTMTX_COL1_GPIO_Port, BTMTX_COL1_Pin, BTMTX_ROW2_GPIO_Port, BTMTX_ROW2_Pin, BTN5);
+  btn_init(&btmtx[1][1], BTMTX_COL2_GPIO_Port, BTMTX_COL2_Pin, BTMTX_ROW2_GPIO_Port, BTMTX_ROW2_Pin, BTN6);
+  btn_init(&btmtx[1][2], BTMTX_COL3_GPIO_Port, BTMTX_COL3_Pin, BTMTX_ROW2_GPIO_Port, BTMTX_ROW2_Pin, BTN7);
+  btn_init(&btmtx[1][3], BTMTX_COL4_GPIO_Port, BTMTX_COL4_Pin, BTMTX_ROW2_GPIO_Port, BTMTX_ROW2_Pin, BTN8);
+
+  btn_init(&btmtx[2][0], BTMTX_COL1_GPIO_Port, BTMTX_COL1_Pin, BTMTX_ROW3_GPIO_Port, BTMTX_ROW3_Pin, BTN9);
+  btn_init(&btmtx[2][1], BTMTX_COL2_GPIO_Port, BTMTX_COL2_Pin, BTMTX_ROW3_GPIO_Port, BTMTX_ROW3_Pin, BTN10);
+  btn_init(&btmtx[2][2], BTMTX_COL3_GPIO_Port, BTMTX_COL3_Pin, BTMTX_ROW3_GPIO_Port, BTMTX_ROW3_Pin, BTN11);
+  btn_init(&btmtx[2][3], BTMTX_COL4_GPIO_Port, BTMTX_COL4_Pin, BTMTX_ROW3_GPIO_Port, BTMTX_ROW3_Pin, BTN12);
+  
 
   
 }
 
 void fw_loop(){
   extern USBD_HandleTypeDef hUsbDeviceFS;
-  uint8_t currRow = 0;
   while (1){ 
     uint16_t tempReport = 0; // make sure to update size as report grows!!
     tempReport |= enc_update(&enc1);
     tempReport |= enc_update(&enc2);
-    for(size_t i = 0; i < BTMTX_NUM_COLS; i++){
-      tempReport |= btn_update(&btmtx[currRow][i]);
-    } 
-    report = tempReport;
+    for(size_t i = 0; i < BTMTX_NUM_ROWS; i++){
+      for(size_t j = 0; i < BTMTX_NUM_COLS; i++){
+        tempReport |= btn_update(&btmtx[i][j]);
+      }
+    }
     USBD_CUSTOM_HID_SendReport(&hUsbDeviceFS, (uint8_t*)&report, sizeof(report));
-    
-    currRow = (currRow + 1) % BTMTX_NUM_ROWS;
   }
 }
 /*** End Main Code ***/

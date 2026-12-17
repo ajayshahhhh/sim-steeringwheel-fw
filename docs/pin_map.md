@@ -13,5 +13,5 @@
 | PC12 | CN7-3 | BTMTX-COL3 |
 | PD2 | CN6-4 | BTMTX-COL4 |
 | PB7 | CN7-21 | BTMTX-ROW1 |
-|   |   | BTMTX-ROW2 |
-|   |   | BTMTX-ROW3 |
+| PC2 | CN7-35 | BTMTX-ROW2 |
+| PC3 | CN7-37 | BTMTX-ROW3 |

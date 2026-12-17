@@ -19,17 +19,19 @@ uint16_t btn_update(matrix_btn_t* btn){
       } 
       else{
         btn->state = BTN_IDLE;
-        btn->saved_ms = HAL_GetTick();
-        return 0;
+        return btn->report_bitmask;
       }
     case(BTN_IDLE):
-      if(btn->saved_ms - HAL_GetTick() < DEBOUNCE_MS){
-        return 0;
-      } 
-      else{
+      HAL_GPIO_WritePin(btn->col_port, btn->col_pin, GPIO_PIN_SET);
+      if(HAL_GPIO_ReadPin(btn->row_port, btn->row_pin) == GPIO_PIN_SET){
         btn->state = BTN_PRESSED;
         btn->saved_ms = HAL_GetTick();
-        return btn->report_bitmask;;
+        HAL_GPIO_WritePin(btn->col_port, btn->col_pin, GPIO_PIN_RESET);
+        return btn->report_bitmask;
+      } 
+      else{
+        HAL_GPIO_WritePin(btn->col_port, btn->col_pin, GPIO_PIN_RESET);
+        return 0;
       }
   }
 }
